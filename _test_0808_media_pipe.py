@@ -1,11 +1,15 @@
 import mediapipe as mp
 import cv2
 
+
 mp_face = mp.solutions.face_detection
 mp_draw = mp.solutions.drawing_utils
-#try:
-img = cv2.imread("316_px_Lenna.jpg")
 
+
+#try:
+
+#img = cv2.imread("316_px_Lenna.jpg")
+img = cv2.imread("../_000580770006.jpg")
 
 rgbImg = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
