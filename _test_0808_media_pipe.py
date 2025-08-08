@@ -8,18 +8,18 @@ img = cv2.imread("316_px_Lenna.jpg")
 
 
 rgbImg = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-print(rgbImg.shape)
+
 
 face_detect = mp_face.FaceDetection(model_selection = 1, min_detection_confidence = 0.5)
 results = face_detect.process(rgbImg)
-
+print(results.detections)
 
 if results.detections is None:
     print("ERROR:FIND NOT IMAGE!")
 else:   
     for detection in results.detections:
 
-        print(results.detections)
+        print(rgbImg.shape)
 
         print(detection)
         mp_draw.draw_detection(img,detection)
