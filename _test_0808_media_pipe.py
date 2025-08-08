@@ -19,22 +19,28 @@ if results.detections is None:
 else:   
     for detection in results.detections:
 
+        (h, w, c) = (rgbImg.shape)
         print(rgbImg.shape)
 
         print(detection)
         mp_draw.draw_detection(img,detection)
-        print(detection.location_data.relative_bounding_box.width)
+        boxWidth = int(detection.location_data.relative_bounding_box.width*w)
         #px = 111.5114929676056
-        print(detection.location_data.relative_bounding_box.height)
+        boxHeight = int(detection.location_data.relative_bounding_box.height*h)
         #px = 111.51541066169738772
-        print(detection.location_data.relative_bounding_box.xmin)
+        boxXmin = int(detection.location_data.relative_bounding_box.xmin*w)
         #px = 128.45875954627990656
-        print(detection.location_data.relative_bounding_box.ymin)
+        boxYmin = int(detection.location_data.relative_bounding_box.ymin*h)
         #px = 125.3381843566894472
-    """   
-    img = cv2.imread("316_px_Lenna.jpg")
-    cv2.rectangle(img, (300,300), (5,5), (0,0,255), 2)
-    """
-    cv2.imshow("result", img)
-    cv2.waitKey(0)
+        print(boxWidth)
+        print(boxHeight)
+        print(boxXmin)
+        print(boxYmin)
+
+       
+    
+cv2.rectangle(img, (boxXmin,boxYmin), (boxXmin+boxWidth,boxYmin+boxHeight), (0,255,0), 2)
+
+cv2.imshow("result", img)
+cv2.waitKey(0)
 #except Exception as e:
