@@ -27,7 +27,11 @@ else:
         print(rgbImg.shape)
 
         print(detection)
+
+        """
         mp_draw.draw_detection(img,detection)
+        """
+
         boxWidth = int(detection.location_data.relative_bounding_box.width*w)
         #px = 111.5114929676056
         boxHeight = int(detection.location_data.relative_bounding_box.height*h)
