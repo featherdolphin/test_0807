@@ -6,13 +6,13 @@ img = cv2.imread("../mcdonald_point_card.png")
 rgbImg = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 print(rgbImg.shape)
 
-lowRange = np.array([0, 123, 100])
-hightRange = np.array([5, 255, 255])
+hightRange = np.array([245, 120, 90])
+lowRange = np.array([175, 0, 0])
 
 mask = cv2.inRange(rgbImg, lowRange, hightRange)
 
 #膨脹與侵蝕
-kernel = np.ones((3,3), np.uint8)
+kernel = np.ones((5,5), np.uint8)
 erodeImg = cv2.erode(mask, kernel)
 dilateImg = cv2.dilate(erodeImg, kernel)
 

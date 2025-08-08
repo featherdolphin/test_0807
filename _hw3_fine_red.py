@@ -1,8 +1,9 @@
 import cv2
 import numpy as np
 
+img = cv2.imread("../mcdonald_point_card.png")
 #img = cv2.imread("../_P1232309.png")
-img = cv2.imread("../_P1222285.png")
+#img = cv2.imread("../_P1222285.png")
 hsvImg = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
 print(hsvImg.shape)
 
