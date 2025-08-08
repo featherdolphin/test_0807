@@ -5,7 +5,10 @@ mp_face = mp.solutions.face_detection
 mp_draw = mp.solutions.drawing_utils
 #try:
 img = cv2.imread("316_px_Lenna.jpg")
+
+
 rgbImg = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+print(rgbImg.shape)
 
 face_detect = mp_face.FaceDetection(model_selection = 1, min_detection_confidence = 0.5)
 results = face_detect.process(rgbImg)
@@ -18,9 +21,17 @@ else:
         print(detection)
         mp_draw.draw_detection(img,detection)
         print(detection.location_data.relative_bounding_box.width)
+        #px = 111.5114929676056
         print(detection.location_data.relative_bounding_box.height)
+        #px = 111.51541066169738772
         print(detection.location_data.relative_bounding_box.xmin)
+        #px = 128.45875954627990656
         print(detection.location_data.relative_bounding_box.ymin)
+        #px = 125.3381843566894472
+    """   
+    img = cv2.imread("316_px_Lenna.jpg")
+    cv2.rectangle(img, (300,300), (5,5), (0,0,255), 2)
+    """
     cv2.imshow("result", img)
     cv2.waitKey(0)
 #except Exception as e:
