@@ -9,7 +9,9 @@ mp_draw = mp.solutions.drawing_utils
 #try:
 
 #img = cv2.imread("316_px_Lenna.jpg")
-img = cv2.imread("../_000580770006.jpg")
+#img = cv2.imread("../_000580770006.jpg")
+#img = cv2.imread("../_000580770029.jpg")
+img = cv2.imread("../_000580770021.jpg")
 
 rgbImg = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
@@ -44,11 +46,20 @@ else:
         print(boxHeight)
         print(boxXmin)
         print(boxYmin)
-
-       
+        x2 = boxXmin+boxWidth
+        y2 = boxYmin+boxHeight
     
-cv2.rectangle(img, (boxXmin,boxYmin), (boxXmin+boxWidth,boxYmin+boxHeight), (0,255,0), 2)
+        cv2.rectangle(img, (boxXmin,boxYmin), (boxXmin+boxWidth,boxYmin+boxHeight), (0,255,0), 2)
+        img2 = cv2.resize(img,(40,40))
+        img3 = cv2.resize(img2,(500,500), interpolation = cv2.INTER_NEAREST)
+        newImg = img3[boxYmin:y2, boxXmin:x2]
+        img[boxYmin:y2, boxXmin:x2]=newImg
+        #rgbImg[boxYmin:y2, boxXmin:x2] = newImg
+            
 
-cv2.imshow("result", img)
+#cv2.imshow("result", img3)
+cv2.imshow("new img", img)
+
+
 cv2.waitKey(0)
 #except Exception as e:
