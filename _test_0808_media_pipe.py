@@ -11,7 +11,7 @@ face_detect = mp_face.FaceDetection(model_selection = 1, min_detection_confidenc
 results = face_detect.process(rgbImg)
 print(results.detections)
 
-if results.detections == None:
+if results.detections is None:
     print("ERROR:FIND NOT IMAGE!")
 else:   
     for detection in results.detections:
