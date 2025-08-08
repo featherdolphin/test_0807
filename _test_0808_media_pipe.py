@@ -12,12 +12,15 @@ print(rgbImg.shape)
 
 face_detect = mp_face.FaceDetection(model_selection = 1, min_detection_confidence = 0.5)
 results = face_detect.process(rgbImg)
-print(results.detections)
+
 
 if results.detections is None:
     print("ERROR:FIND NOT IMAGE!")
 else:   
     for detection in results.detections:
+
+        print(results.detections)
+
         print(detection)
         mp_draw.draw_detection(img,detection)
         print(detection.location_data.relative_bounding_box.width)
