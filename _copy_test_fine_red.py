@@ -3,13 +3,13 @@ import numpy as np
 
 img = cv2.imread("../mcdonald_point_card.png")
 #img = cv2.imread("../_P1232309.png")
-hsvImg = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
-print(hsvImg.shape)
+rgbImg = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+print(rgbImg.shape)
 
 lowRange = np.array([0, 123, 100])
 hightRange = np.array([5, 255, 255])
 
-mask = cv2.inRange(hsvImg, lowRange, hightRange)
+mask = cv2.inRange(rgbImg, lowRange, hightRange)
 
 #膨脹與侵蝕
 kernel = np.ones((3,3), np.uint8)
