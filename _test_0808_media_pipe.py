@@ -11,7 +11,7 @@ mp_draw = mp.solutions.drawing_utils
 #img = cv2.imread("316_px_Lenna.jpg")
 #img = cv2.imread("../_000580770006.jpg")
 #img = cv2.imread("../_000580770029.jpg")
-img = cv2.imread("../_000580770021.jpg")
+img = cv2.imread("../_LINE_P20230617_095010411.jpg")
 
 rgbImg = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 
