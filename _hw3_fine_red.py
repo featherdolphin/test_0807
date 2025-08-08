@@ -21,7 +21,7 @@ if value == 1:
     dilateImg = cv2.dilate(erodeImg, kernel)
 elif value == 2:
     #dilateImg = mask
-    newImg = cv2.GaussianBlur(img, (12,12), 0)
+    newImg = cv2.GaussianBlur(img, (9,9), 0)
     cv2.imshow("winblur", newImg)
 elif value == 3:
     newImg = cv2.medianBlur(mask, 3)
