@@ -4,11 +4,11 @@ import numpy as np
 img = cv2.imread("../mcdonald_point_card.png")
 #img = cv2.imread("../_P1232309.png")
 #img = cv2.imread("../_P1222285.png")
-hsvImg = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+hsvImg = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
 print(hsvImg.shape)
 
-lowRange = np.array([0, 123, 100])
-hightRange = np.array([360, 255, 255])
+hightRange = np.array([245, 120, 90])
+lowRange = np.array([175, 0, 0])
 
 mask = cv2.inRange(hsvImg, lowRange, hightRange)
 
@@ -21,7 +21,7 @@ if value == 1:
     dilateImg = cv2.dilate(erodeImg, kernel)
 elif value == 2:
     #dilateImg = mask
-    newImg = cv2.GaussianBlur(img, (5,5), 0)
+    newImg = cv2.GaussianBlur(img, (12,12), 0)
     cv2.imshow("winblur", newImg)
 elif value == 3:
     newImg = cv2.medianBlur(mask, 3)
